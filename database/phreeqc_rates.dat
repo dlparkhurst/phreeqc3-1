@@ -2682,7 +2682,10 @@ Larnite         -3.61   5.25E+08        70.4    0.4     0       0               
 # Pyroxenes
 Augite          -8.2    1.52E+06        81.8    0.7     -12.8   350             83      0       0               0       0
 Bronzite        -9.8    9.50E-04        38.5    0.6     -11.7   7.60E-01        66.1    0       0               0       0
-Diopside        -9.8    8.55E-05        32.7    0.3     -11.01  4.30E-05        43.9    0       0               0       0
+#Diopside        -9.8    8.55E-05        32.7    0.3     -11.01  4.30E-05        43.9    0       0               0       0
+#Transcription error noted at https://github.com/phreeqc-dev/phreeqc3/issues/122
+Diopside        -9.8    8.55E-05        32.7    0.3     -11.01  4.30e−4        43.9    0       0               0       0
+
 Enstatite       -8.3    0.574           46.1    0.5     -11.9   6.30E+03        89.5    0       0               0       0
 # SiO2  polymorphs
 Quartz          -11.4   4.03E-04        45.6    0.3     0       0               0       -15     0.105           80      -0.4    #       Cristobalite

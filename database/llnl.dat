@@ -2340,7 +2340,8 @@ H2O + Cl- + Cd+2 = Cd(OH)Cl + H+
 
 4 H2O + 4 Cd+2 = Cd4(OH)4+4 + 4 H+
         -llnl_gamma 5.5
-        log_k -362.1263
+        #log_k -362.1263
+		log_k -32.07 # correction suggested at https://gitlab.com/duncanmarcbentley/phreeqc-audit
           -delta_H 0 # Not possible to calculate enthalpy of reaction Cd4(OH)4+4
 #         Enthalpy of formation:        -0 kcal/mol
 
@@ -2715,11 +2716,14 @@ HPO4-2 + Ce+3 = CePO4 + H+
 
 SO4-2 + Ce+3 = CeSO4+
         -llnl_gamma 4
-        log_k -3.687
+        #log_k -3.687
           -delta_H 19.2464 kJ/mol # Calculated enthalpy of reaction CeSO4+
 #         Enthalpy of formation:        -380.2 kcal/mol
-        -analytic 3.0156e+2 8.5149e-2 -1.1025e+4 -1.1866e+2 -1.7213e+2
+        #-analytic 3.0156e+2 8.5149e-2 -1.1025e+4 -1.1866e+2 -1.7213e+2
 #       -Range:  0-300
+# Correction Dec 31, 2026 noted at https://github.com/phreeqc-dev/phreeqc3/issues/123
+		log_k 3.643
+		-analytic 3.0156e+2 8.5149e-2 -8.8395e+3 -1.1866e+2 -1.7213e+2
 
 2 HAcetate + Co+2 = Co(Acetate)2 + 2 H+
         -llnl_gamma 3
@@ -4275,11 +4279,14 @@ HPO4-2 + Gd+3 = GdPO4 + H+
 
 SO4-2 + Gd+3 = GdSO4+
         -llnl_gamma 4
-        log_k -3.687
+        #log_k -3.687
           -delta_H 20.0832 kJ/mol # Calculated enthalpy of reaction GdSO4+
 #         Enthalpy of formation:        -376.8 kcal/mol
-        -analytic 3.0783e+2 8.6798e-2 -1.1246e+4 -1.2109e+2 -1.7557e+2
+        #-analytic 3.0783e+2 8.6798e-2 -1.1246e+4 -1.2109e+2 -1.7557e+2
 #       -Range:  0-300
+# Correction Dec 31, 2026 noted at https://github.com/phreeqc-dev/phreeqc3/issues/123
+		log_k 3.643
+		-analytic 3.0783e+2 8.6798e-2 -9.0605e+3 -1.2109e+2 -1.7557e+2
 
 O_phthalate-2 + H+ = H(O_phthalate)-
         -llnl_gamma 4
@@ -7028,11 +7035,14 @@ Pr+3 + HPO4-2 = PrPO4 + H+
 
 SO4-2 + Pr+3 = PrSO4+
         -llnl_gamma 4
-        log_k -3.687
+        #log_k -3.687
           -delta_H 19.6648 kJ/mol # Calculated enthalpy of reaction PrSO4+
 #         Enthalpy of formation:        -381.5 kcal/mol
-        -analytic 2.9156e+2 8.4671e-2 -1.0638e+4 -1.1509e+2 -1.6608e+2
+        #-analytic 2.9156e+2 8.4671e-2 -1.0638e+4 -1.1509e+2 -1.6608e+2
 #       -Range:  0-300
+# Correction Dec 31, 2026 noted at https://github.com/phreeqc-dev/phreeqc3/issues/123
+		log_k 3.643
+		-analytic 2.9156e+2 8.4671e-2 -8.4525e+3 -1.1509e+2 -1.6608e+2
 
 2 HPO4-2 + Pu+4 = Pu(HPO4)2
         -llnl_gamma 3
@@ -10686,9 +10696,12 @@ Brucite
 
 Brushite
         CaHPO4:2H2O = Ca+2 + HPO4-2 + 2 H2O
-        log_k 6.55
+		#log_k 6.55
+		log_k -6.55  # correction suggested at https://gitlab.com/duncanmarcbentley/phreeqc-audit
           -delta_H 0 # Not possible to calculate enthalpy of reaction Brushite
 #         Enthalpy of formation:        0 kcal/mol
+#Using SIT.dat data
+#	  -analytic -7.27E+00	0.00E+00	1.97E+02	0.00E+00	0.00E+00
 
 Bunsenite
         NiO + 2 H+ = H2O + Ni+2
@@ -18270,7 +18283,7 @@ HCl(g)
 HF(g)
         HF = F- + H+
         log_k 1.1126
-          -delta_H 0 # Not possible to calculate enthalpy of reaction Hf(g)
+          -delta_H 0 # Not possible to calculate enthalpy of reaction HF(g)
 #         Enthalpy of formation:        619.234 kJ/mol
         -analytic -8.5783e+0 -8.844e-3 2.6279e+3 1.418e+0 4.4628e+1
 #       -Range:  0-200
@@ -18291,7 +18304,7 @@ He(g)
         -analytic -1.3402e+1 4.6358e-3 1.8295e+2 2.807e+0 9.3373e+4
 #       -Range:  0-300
 
-Hf(g)
+Hafnium(g) # avoids conflict between HF(g) and Hf(g)
         Hf + 4 H+ + O2 = Hf+4 + 2 H2O
         log_k 290.9782
           -delta_H 0 # Not possible to calculate enthalpy of reaction Hf(g)

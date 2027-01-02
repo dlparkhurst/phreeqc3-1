@@ -1,5 +1,24 @@
 Version @PHREEQC_VER@: @PHREEQC_DATE@
 	-----------------
+	December 31, 2026
+	-----------------
+	phreeqc_rates.dat: Corrected a transcription error for the
+	Hermanska rate parameters for diopside according to the following
+	issue https://github.com/phreeqc-dev/phreeqc3/issues/122.
+	
+	llnl.dat: Fixed log Ks for CeSO4+, PrSO4+, and GdSO4+ according to
+	the issue https://github.com/phreeqc-dev/phreeqc3/issues/123,
+	which references the following site 
+	https://gitlab.com/duncanmarcbentley/chnosz-obigt-audit
+	
+	llnl.dat: Fixed errors identified at 
+	https://gitlab.com/duncanmarcbentley/phreeqc-audit:
+		- Changed the name from Hf(g) to Hafnium(g) to avoid a conflict 
+		with HF(g).
+		- Corrected log K for Cd4(OH)4+4.
+		- Corrected log K for Brushite.
+	
+	-----------------
 	December 21, 2026
 	-----------------
 	Installers: Added the THEREDA Release 2026-01 database

@@ -358,6 +358,7 @@ set(TESTS
   raw
   reaction_p
   reaction_pressure_gas
+  ree_correction
   rho_CaKMgNaCl
   rho_CaNaCl
   rho_H3PO4

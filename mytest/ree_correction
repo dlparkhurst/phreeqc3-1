@@ -1,0 +1,24 @@
+DATABASE ../database/llnl.dat
+#
+# CeSO4+, PrSO4+, GdSO4+ changes to llnl.dat
+# Noted at https://github.com/phreeqc-dev/phreeqc3/issues/123
+#
+SELECTED_OUTPUT 101
+    -file                 ree_correction_101.sel
+USER_PUNCH 101
+    -headings Mu SC
+    -start
+10 PUNCH STR_F$(MU, 20, 12)
+20 PUNCH STR_F$(SC, 20, 10)
+    -end
+END
+SOLUTION
+pH 3.5
+-units mmol/kgw
+S(6) 1300 mg/kgw
+La 1 
+Ce 1
+Pr 1
+Nd 1
+Gd 1
+END
